@@ -20,6 +20,7 @@ Comprehensive documentation is available in the [`docs/`](./docs) directory:
 ## Compiling
 - CMake 3.20 or newer.
 - Moss framework 0.1.0
+- nanobind 3.1.0
 - Python 3
 - C++ 17
 
