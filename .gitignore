@@ -1,0 +1,45 @@
+build/build
+
+# Byte-compiled / Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Compiled C Extensions & Shared Libraries
+*.so
+*.so.*
+*.pyd
+*.dylib
+*.dll
+*.o
+*.obj
+
+# Generated Wrapper Code (SWIG / Cython)
+*_wrap.c
+*_wrap.cxx
+*_wrap.h
+
+# Distribution / Packaging
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+MANIFEST
+
+# Virtual Environments
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
