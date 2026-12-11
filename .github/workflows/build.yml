@@ -1,4 +1,4 @@
-name: Build PyMoss
+name: Build
 
 on:
   push:
