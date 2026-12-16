@@ -7,6 +7,8 @@ include(FetchContent)
 set(MOSS_FRAMEWORK_DIR ""
     CACHE PATH "Path to the Moss framework source checkout")
 
+option(PYMOSS_ASAN "Enable ASan + UBSan for Python extension" OFF)
+
 if(NOT MOSS_FRAMEWORK_DIR)
     set(MOSS_FRAMEWORK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Moss")
 endif()
@@ -18,6 +20,12 @@ endif()
 
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(MOSS_BUILD_SMOKE_TESTS OFF CACHE BOOL "" FORCE)
+
+
+if(PYMOSS_ASAN)
+    add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g)
+    add_link_options(-fsanitize=address,undefined)
+endif()
 
 add_subdirectory(
     "${MOSS_FRAMEWORK_DIR}"
