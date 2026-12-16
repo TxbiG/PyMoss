@@ -1,0 +1,24 @@
+name: PyMoss Sanitizers
+on: [push, pull_request]
+
+jobs:
+  asan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Dependencies & Build Extension with ASan
+        run: |
+          pip install pytest scikit-build-core nanobind
+          CMAKE_ARGS="-DPYMOSS_ASAN=ON -DCMAKE_BUILD_TYPE=Debug" pip install --no-build-isolation -e .
+      - name: Run Pytest with ASan Preloaded
+        run: |
+          ASAN_LIB=$(gcc -print-file-name=libasan.so)
+          LD_PRELOAD=$ASAN_LIB \
+          PYTHONMALLOC=malloc \
+          ASAN_OPTIONS="detect_leaks=0" \
+          UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
+          pytest
+
